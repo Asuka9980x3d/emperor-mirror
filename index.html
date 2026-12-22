@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="回答 20 道日常情境题，看看你的做事风格与哪位帝王最接近。">
+  <meta name="theme-color" content="#101012">
+  <title>帝王镜 · 你的做事风格，像哪位帝王？</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./portraits.js"></script>
+  <script defer src="./report.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-screen="home">
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./index.html" id="home-link" aria-label="帝王镜首页"><span class="brand-mark" aria-hidden="true">镜</span><span>帝王镜</span></a>
+      <nav aria-label="主导航">
+        <a href="#hero-title" id="home-nav" aria-current="page">首页</a>
+        <a href="#gallery" id="gallery-link">帝王档案</a>
+        <button type="button" id="help">测评说明</button>
+      </nav>
+      <button type="button" class="button nav-start" id="nav-start"><span>开始测评</span><span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="shell" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <div class="portrait-arch"></div>
+          <div class="portrait-frame" id="hero-portrait"></div>
+          <div class="portrait-shade"></div>
+          <div class="hero-caption"><b id="hero-person"></b><span id="hero-years"></span></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">历史档案 <span></span> 做事风格测评</p>
+          <h1 id="hero-title" tabindex="-1">你的做事风格，<br><em>像哪位帝王？</em></h1>
+          <p class="hero-intro">遇到棘手的事，你会先摸清局面，还是边做边找答案？用日常选择，对照历代帝王的做事方法。</p>
+          <div class="hero-actions">
+            <button type="button" class="button primary" id="start"><span>开始测评</span><span aria-hidden="true">⟶</span></button>
+            <a class="hero-link" href="#gallery" id="hero-gallery">浏览帝王档案 <span aria-hidden="true">↓</span></a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt id="question-total"></dt><dd>道情境题</dd></div>
+            <div><dt id="ruler-total"></dt><dd>位帝王</dd></div>
+            <div><dt>约 5</dt><dd>分钟</dd></div>
+          </dl>
+        </div>
+      </div>
+      <section id="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-heading">
+          <div><h2 id="gallery-title" tabindex="-1">帝王档案</h2><p>翻阅史事，看他们如何做决定、分派事务。</p></div>
+          <div id="filters" class="filters" role="group" aria-label="按朝代筛选"></div>
+        </div>
+        <div id="cards" class="card-grid"></div>
+        <button type="button" class="button outline expand" id="expand" aria-expanded="false" aria-controls="cards"></button>
+      </section>
+    </section>
+
+    <section id="quiz" class="shell quiz-layout" hidden aria-labelledby="question">
+      <div class="quiz-guide">
+        <span class="eyebrow">做事风格测评</span>
+        <h2>情境选择</h2>
+        <p>选最接近你平时会采取的做法。</p>
+        <p>可以返回修改，本页刷新后会清空答案。</p>
+      </div>
+      <div class="panel quiz-card">
+        <div class="progress-label"><span id="dimension"></span><span id="counter"></span></div>
+        <progress id="progress" aria-label="答题进度"></progress>
+        <h1 id="question" tabindex="-1"></h1>
+        <fieldset id="options"><legend class="visually-hidden">选择一个做法</legend></fieldset>
+        <div class="action-row">
+          <button type="button" class="button outline" id="back">上一题</button>
+          <button type="button" class="button primary" id="next">下一题</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="shell result" hidden aria-labelledby="result-title">
+      <div class="panel result-head">
+        <div class="result-image" id="result-picture"></div>
+        <div class="result-copy">
+          <span class="eyebrow">与你最接近的做事风格</span>
+          <h1 id="result-title" tabindex="-1"></h1>
+          <p id="result-type"></p>
+          <p id="result-summary"></p>
+          <p id="result-score" class="score"></p>
+        </div>
+      </div>
+      <div class="report-actions">
+        <button type="button" class="button primary" id="download">下载完整报告</button>
+        <button type="button" class="button outline" id="share">复制分享文案</button>
+        <button type="button" class="button outline" id="prompt">下载 AI 分析提示词</button>
+        <button type="button" class="button outline" id="restart">重新测评</button>
+      </div>
+      <p id="feedback" role="status"></p>
+      <section class="matches" aria-labelledby="matches-title">
+        <h2 id="matches-title">最相近的三位帝王</h2>
+        <div id="match-cards"></div>
+      </section>
+      <section class="panel axes" aria-labelledby="chart-title">
+        <h2 id="chart-title">十维做事风格对照</h2>
+        <div id="key" class="legend"></div>
+        <div id="chart-rows"></div>
+      </section>
+      <section class="results-details" aria-labelledby="details-title">
+        <h2 id="details-title">报告详情</h2>
+        <div id="report" class="report"></div>
+      </section>
+    </section>
+
+    <noscript><p class="shell">请启用浏览器 JavaScript 后进行测评。</p></noscript>
+  </main>
+  <footer class="shell"><span>帝王镜</span><p>历史人物的做事风格为编辑解读，测评结果仅供娱乐参考。</p></footer>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <div id="info-content"></div>
+  </dialog>
+</body>
+</html>
